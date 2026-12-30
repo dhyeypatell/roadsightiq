@@ -1,0 +1,9 @@
+# ByteTrack settings (Ultralytics implementation). They are separate from the display threshold.
+# Chosen by IDF1 on 10 Argoverse 2 development drives with ml.evaluate_tracking; see
+# docs/experiments.md. Several other combinations scored almost the same.
+high_threshold: 0.35    # boxes matched first
+low_threshold: 0.10     # weaker boxes may only continue an existing track
+new_track_threshold: 0.45
+match_threshold: 0.9    # highest allowed cost (1 - IoU, weighted by score)
+lost_seconds: 1.0       # how long a missing object keeps its ID; converted to analyzed frames
+duplicate_iou: 0.7      # of two boxes in one group overlapping more than this, track the stronger

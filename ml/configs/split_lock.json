@@ -1,0 +1,14 @@
+{
+  "holdout": {
+    "images": 500,
+    "sha256": "8fd19a18d15aa7b1106e545428a2d920034aa3818ebba6273834fa52c85a942c"
+  },
+  "val": {
+    "images": 500,
+    "sha256": "9d37dff2d6465f49d907641e88952e7f615cea8defb9b00a4b9c9ffcd4085d12"
+  },
+  "train": {
+    "images": 3000,
+    "sha256": "f67f872141bd42b1846becf667974f6fdddceac2070f8cbeff0b3197435c5a7a"
+  }
+}

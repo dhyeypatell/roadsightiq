@@ -1,0 +1,21 @@
+# Argoverse 2 Sensor Dataset, validation drives. CC BY-NC-SA 4.0; local evaluation only, never training.
+bucket: https://argoverse.s3.us-east-1.amazonaws.com
+prefix: datasets/av2/sensor/val/
+camera: ring_front_center
+seed: 20261228
+tracking_dev: 10    # choose tracker settings here
+tracking_test: 20   # scored once with the chosen settings
+# One test drive passes within 5 m of a development drive, so it was excluded before scoring.
+# argoverse_drives.json holds the final lists.
+labels_per_frame: 2 # labels come 10 times per second; every second one gives 5 frames per second
+# Labels outside these limits are ignored: missing them is not an
+# error, and neither is finding them.
+# The three limits below were set before any result was seen.
+scoring:
+  # Overlap needed for a match. It was 0.5 for every group at first. After viewing development drives
+  # it was lowered for people and two-wheelers, before the test drives were scored: their 2D boxes
+  # come from 3D boxes, are much wider than the object and can lag behind it when it moves.
+  match_iou: {vehicle: 0.5, person: 0.3, two_wheeler: 0.3}
+  min_height_px: 25    # in the original 1550 x 2048 picture
+  min_lidar_points: 5  # fewer points means the object was hardly measured
+  min_visible: 0.3     # share of the box inside the picture and not behind nearer boxes

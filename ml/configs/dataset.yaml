@@ -1,0 +1,25 @@
+# BDD100K subset for M1/M2. Changing any value changes the splits, so split_lock.json
+# (which freezes them) will no longer match and preparation will stop.
+source_dataset: BDD100K
+release: 2018 detection labels (deprecated upstream; see docs/dataset-card.md)
+source_license: BDD100K data license (educational, research and not-for-profit use)
+mapping_version: bdd-to-project-v1
+seed: 20261225
+archives:
+  labels:
+    path: data/raw/bdd100k/archives/labels_2018.zip
+    size_bytes: 189638612
+    # Recorded at download. No published checksum was found for this file.
+    sha256: 7f1f9043c70a6ff0788a323cfb914aeced109a37b7150740d670a347c881394a
+  images:
+    path: data/raw/bdd100k/archives/images_100k.zip
+    size_bytes: 5669071832
+    # Recorded at download. The MD5 published by BDD100K (5a0359c86a0b8713adab1eee9a3041cb)
+    # does NOT match this file; see docs/dataset-card.md for the checks made instead.
+    sha256: afd149eadb49657ef5ad7bb6e9d77cc8b7927a576ee2b475b720028274e02784
+# Selected in this order. min_images_per_class makes rare classes measurable, so class
+# frequencies are deliberately not those of the full dataset.
+splits:
+  holdout: { official_split: val, images: 500, min_images_per_class: 60 }
+  val: { official_split: train, images: 500, min_images_per_class: 60 }
+  train: { official_split: train, images: 3000, min_images_per_class: 300 }

@@ -1,0 +1,58 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+
+# Editor and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+.claude/
+
+# Local development notes
+/CLAUDE.md
+
+# Datasets, media and run outputs (never commit; see THIRD_PARTY_NOTICES.md)
+/data/
+/artifacts/
+/runs/
+
+# Model weights, wherever they land
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.engine
+*.torchscript
+*.ckpt
+
+# Archives and video, wherever they land
+*.zip
+*.tar
+*.tar.gz
+*.mp4
+*.mov
+*.avi
+*.webm
+*.mkv
+*.ogv
+
+# Frontend (M4)
+node_modules/
+.next/
+.next-e2e/
+next-env.d.ts
+*.tsbuildinfo
+/frontend/test-results/
+/frontend/playwright-report/

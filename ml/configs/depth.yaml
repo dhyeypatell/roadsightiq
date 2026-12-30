@@ -1,0 +1,31 @@
+# Pinned depth model for the M7 research experiment. Verified on 2026-12-28 at the revision below.
+# It returns RELATIVE INVERSE depth without units: larger means nearer. It never returns meters.
+model_version: depth-anything-v2-small
+license: Apache-2.0
+source_url: https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf/resolve/5426e4f0f36572d16453bbda7a8389317b1bef99/model.safetensors
+size_bytes: 99173660
+sha256: 3152477ce0d8d6978d76b995120de97cb5b928701fd0f817769f59e249a16b70
+local_path: artifacts/depth/depth-anything-v2-small.safetensors
+input:
+  short_side: 518       # the picture keeps its shape; both sides become multiples of the patch size
+  multiple_of: 14
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+# Copied from config.json of the same revision, so that nothing has to be fetched at run time.
+architecture:
+  backbone_config:
+    model_type: dinov2
+    hidden_size: 384
+    image_size: 518
+    num_attention_heads: 6
+    out_features: [stage3, stage6, stage9, stage12]
+    out_indices: [3, 6, 9, 12]
+    patch_size: 14
+    reshape_hidden_states: false
+  fusion_hidden_size: 64
+  head_hidden_size: 32
+  head_in_index: -1
+  neck_hidden_sizes: [48, 96, 192, 384]
+  patch_size: 14
+  reassemble_factors: [4, 2, 1, 0.5]
+  reassemble_hidden_size: 384

@@ -1,0 +1,28 @@
+# Fine-tuning settings for M2. Starting weights are the pinned baseline (baseline.yaml).
+# Everything not listed keeps the Ultralytics 8.4.254 default; each run saves its full settings.
+train:
+  epochs: 40
+  patience: 10 # stop early after 10 epochs without validation improvement
+  imgsz: 640
+  batch: 16
+  workers: 4 # the laptop has 8 cores and about 15 GB of RAM
+  seed: 20261225
+  deterministic: true
+  amp: true # mixed precision: less GPU memory and faster
+  # Written out instead of "auto", which picks these from the dataset size and class count.
+  optimizer: AdamW
+  lr0: 0.0009
+  lrf: 0.01 # the learning rate falls to 1% of lr0 by the last epoch
+  momentum: 0.9
+  weight_decay: 0.0005
+  warmup_epochs: 3.0
+  warmup_bias_lr: 0.0
+  # Augmentation, applied to training images only.
+  mosaic: 1.0 # joins four images, giving more small objects per batch
+  close_mosaic: 10 # the last 10 epochs use normal images
+  fliplr: 0.5
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  scale: 0.5
+  translate: 0.1

@@ -1,0 +1,25 @@
+# M7 research: depth from one camera on Argoverse 2 drives. Offline experiment, not for driving.
+seed: 20261229
+test_drives: 24
+min_route_distance_m: 50   # a test drive may not come closer than this to a development route
+lidar_seconds: 1           # one LiDAR sweep per second is enough to check depth
+
+# Camera-only estimates. Chosen on the 10 development drives; frozen before the test drives were read.
+estimate:
+  ground_z_m: -0.3            # road height in car coordinates, from development LiDAR
+  road_reach_m: [5, 40]       # part of the lane ahead that gives the depth model its scale
+  max_method_ratio: 1.3       # the two distances must agree this well, or the answer is "unavailable"
+  max_depth_m: 60             # beyond this the errors were too large to report a distance
+# The rule that reads the estimates. Chosen by F1 on the development drives.
+candidate_rule:
+  {max_depth_m: 40, max_lateral_m: 1.5, max_seconds: 5, min_speed_mps: 1, window_seconds: 1.0,
+   min_samples: 4, hold_frames: 3, bridge_frames: 2}
+# What counts as an event in the labels. Fixed in the M7 plan, before any prediction was made.
+# It is a teaching definition, not a safety threshold.
+reference_rule:
+  {max_depth_m: 40, max_lateral_m: 2, max_seconds: 5, min_speed_mps: 1, window_seconds: 1.0,
+   min_samples: 4, hold_frames: 3, bridge_frames: 2}
+scoring:
+  tolerance_seconds: 0.5      # events may miss each other by this much and still match
+  min_confidence: 0.25        # detections used to measure distance errors
+  min_order_ratio: 1.1        # pairs of objects at nearly the same distance have no clear order
